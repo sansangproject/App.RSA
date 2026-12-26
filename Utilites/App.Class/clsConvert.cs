@@ -13,7 +13,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
-
+using PdfiumViewer;
 
 namespace SANSANG.Class
 {
@@ -21,7 +21,7 @@ namespace SANSANG.Class
     {
         private clsLog Log = new clsLog();
         private clsMessage Message = new clsMessage();
-        
+
         public string Laguage;
 
         public string NullToString(string value)
@@ -382,7 +382,7 @@ namespace SANSANG.Class
 
                 if (!clsStatement.BankConfigs.TryGetValue(Bank, out StatementConstant config))
                 {
-                    Message.MessageConfirmation("IM","","This Bank is Not Yet Supported");
+                    Message.MessageConfirmation("IM", "", "This Bank is Not Yet Supported");
 
                     using (var mes = new FrmMessagesBoxOK(
                         Message.strOperation,
@@ -455,7 +455,7 @@ namespace SANSANG.Class
                 new ReaderProperties().SetPassword(
                     Encoding.UTF8.GetBytes(Password)));
 
-            using (PdfDocument pdf = new PdfDocument(reader))
+            using (iText.Kernel.Pdf.PdfDocument pdf = new iText.Kernel.Pdf.PdfDocument(reader))
             {
                 for (int i = 1; i <= pdf.GetNumberOfPages(); i++)
                 {
@@ -465,6 +465,36 @@ namespace SANSANG.Class
             }
 
             return sb.ToString();
+        }
+        public void PdfToPng(string pdfPath, string outputFolder, int dpi = 600, string nameFile = "Document")
+        {
+            if (!File.Exists(pdfPath))
+                throw new FileNotFoundException("PDF File Not Found.");
+
+            if (!Directory.Exists(outputFolder))
+                Directory.CreateDirectory(outputFolder);
+
+            using (var document = PdfiumViewer.PdfDocument.Load(pdfPath))
+            {
+                for (int page = 0; page < document.PageCount; page++)
+                {
+                    var pageSize = document.PageSizes[page];
+
+                    int width = (int)(pageSize.Width * dpi / 72);
+                    int height = (int)(pageSize.Height * dpi / 72);
+
+                    using (var image = document.Render(page, width, height, dpi, dpi, PdfRenderFlags.Annotations))
+                    {
+                        string fileName = document.PageCount > 1
+                            ? $"{nameFile}_{page + 1}.png"
+                            : $"{nameFile}.png";
+
+                        string outputPath = Path.Combine(outputFolder, fileName);
+
+                        image.Save(outputPath, ImageFormat.Png);
+                    }
+                }
+            }
         }
     }
 }

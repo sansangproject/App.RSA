@@ -456,8 +456,13 @@ namespace SANSANG
                 FrmStatementConverter Frm = new FrmStatementConverter(UserId, UserName, UserSurname, UserType);
                 Frm.Show();
             }
+            else if (((RadMenuItem)sender).Name == "CONDM00")
+            {
+                FrmDocumentConverter Frm = new FrmDocumentConverter(UserId, UserName, UserSurname, UserType);
+                Frm.Show();
+            }
 
-        Log.WriteLogData("MENU", ((RadMenuItem)sender).Name, UserId, "Open");
+            Log.WriteLogData("MENU", ((RadMenuItem)sender).Name, UserId, "Open");
         }
     }
 }

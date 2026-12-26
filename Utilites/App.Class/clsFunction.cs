@@ -1,8 +1,15 @@
 ﻿using Microsoft.VisualBasic.FileIO;
+using SANSANG.Constant;
+using SANSANG.Database;
+using SANSANG.Utilites.App.Forms;
+using SANSANG.Utilites.App.Global;
+using SANSANG.Utilites.App.Model;
 using System;
+using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -10,12 +17,6 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using SANSANG.Constant;
-using SANSANG.Utilites.App.Global;
-using SANSANG.Utilites.App.Model;
-using SANSANG.Database;
-using SANSANG.Utilites.App.Forms;
-using System.ComponentModel;
 using Excel = Microsoft.Office.Interop.Excel;
 using Forms = System.Windows.Forms;
 
@@ -310,7 +311,7 @@ namespace SANSANG.Class
 
                 if (Payments == "1070")
                 {
-                    NameEn = 
+                    NameEn =
                       Codes == "โอนเงิน" ? "Transfer Withdrawal"
                     : Codes == "ถอนเงิน" ? "Withdrawal"
                     : Codes == "โอนเงินพร้อมเพย์" ? "Transfer PromptPay"
@@ -1171,9 +1172,9 @@ namespace SANSANG.Class
                     "dd MMM yyyy HH:mm:ss",
                     "MMM dd, yyyy",
                     "MMMM dd, yyyy",
-                    "yyyy-MM-ddTHH:mm:ss",        
-                    "yyyy-MM-ddTHH:mm:ss.fff",   
-                    "yyyy-MM-ddTHH:mm:ssZ",  
+                    "yyyy-MM-ddTHH:mm:ss",
+                    "yyyy-MM-ddTHH:mm:ss.fff",
+                    "yyyy-MM-ddTHH:mm:ssZ",
                 };
 
                 if (DateTime.TryParseExact(Value, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate))

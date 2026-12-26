@@ -106,6 +106,12 @@ namespace SANSANG.Class
                     strImage = Photos.Import;
                 }
 
+                if (Case == "CO")
+                {
+                    strOperation = "แปลง";
+                    strImage = Photos.Report;
+                }
+
                 strMes = "";
 
                 if (Case != "F")
@@ -183,6 +189,12 @@ namespace SANSANG.Class
                 {
                     strOperation = "Import Data";
                     strImage = Photos.Import;
+                }
+
+                if (Case == "CO")
+                {
+                    strOperation = "Convert";
+                    strImage = Photos.Report;
                 }
 
                 strMes = "";
@@ -275,6 +287,11 @@ namespace SANSANG.Class
                     strImage = Photos.Insert;
                 }
 
+                if (Case == "CO")
+                {
+                    strOperation = "แปลง";
+                    strImage = Photos.Report;
+                }
 
             }
             else if (Language == Cul.EN)
@@ -331,6 +348,12 @@ namespace SANSANG.Class
                 {
                     strOperation = "Incomplete Information";
                     strImage = Photos.Incomplete;
+                }
+
+                if (Case == "CO")
+                {
+                    strOperation = "Incomplete Convert";
+                    strImage = Photos.Report;
                 }
             }
 
